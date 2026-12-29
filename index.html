@@ -113,6 +113,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .funnel-card{padding:10px 10px 12px;border-radius:16px;background:rgba(12,18,44,.66);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .funnel-title{font-size:12.5px;font-weight:900;color:var(--amber);letter-spacing:.05em;text-align:center}
 .funnel-grid a{min-height:44px;flex:1 1 44%;justify-content:center}
+.funnel-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:11.5px}
+.funnel-foot a{color:#9fb4ff;text-decoration:none;font-weight:700;border-bottom:1px dashed rgba(160,180,255,.4);padding:4px 2px}
 
 @media (max-width:360px){
   .title{font-size:31px}
@@ -127,6 +129,80 @@ button{font:inherit;color:inherit;cursor:pointer}
   .btn{transition:none}
 }
 </style>
+<!-- Studio Lim web-game funnel instrumentation (GA4 G-RQKNPBHQ00) — offline/ad-block safe -->
+<script>
+(function(){
+  var ID='G-RQKNPBHQ00', GAME='lantern-tower', KEY='lantern';
+  var w=window;
+  w.dataLayer=w.dataLayer||[];
+  w.gtag=w.gtag||function(){ w.dataLayer.push(arguments); };
+  var S=w.__SLGA=w.__SLGA||{id:ID,game:GAME,key:KEY,loaded:false,blocked:false,events:[]};
+  function entryUtm(){
+    var o={};
+    try{ var q=new URLSearchParams(w.location.search);
+      ['utm_source','utm_medium','utm_content'].forEach(function(k){ var v=q.get(k); if(v) o[k]=String(v).slice(0,80); });
+    }catch(e){}
+    return o;
+  }
+  S.entry=entryUtm;
+  S.content=function(place,target){ return KEY+'_'+place+'_'+target; };
+  S.track=function(name,params){
+    try{
+      var ev={game:GAME};
+      if(params) for(var k in params) ev[k]=params[k];
+      if(name==='play_start'||name==='ending'){
+        if(ev.utm_content===undefined){
+          var u=entryUtm();
+          ev.in_utm_source=u.utm_source||'direct';
+          ev.in_utm_content=u.utm_content||'';
+        }
+      }
+      S.events.push({name:name,params:ev,t:Date.now()});
+      if(S.events.length>200) S.events.shift();
+      w.gtag('event',name,ev);
+      try{ localStorage.setItem('sl.ga.events.v1', JSON.stringify(S.events.slice(-30))); }catch(e){}
+    }catch(e){}
+  };
+  S.cta=function(place,target,url){
+    var u=String(url||'');
+    if(!/^https?:\/\//i.test(u)) return u;
+    if(/[?&]utm_content=/.test(u)) return u;
+    return u+(u.indexOf('?')>=0?'&':'?')+'utm_source=webgame&utm_medium=cta&utm_content='+encodeURIComponent(S.content(place,target));
+  };
+  S.outbound=function(place,target,url){
+    try{
+      var host='';
+      try{ host=new URL(String(url||''), w.location.href).host; }catch(e){}
+      S.track('outbound_click',{place:place,target:target,host:host,utm_content:S.content(place,target),link_url:String(url||'').slice(0,100)});
+    }catch(e){}
+  };
+  function wire(){
+    try{
+      var as=document.querySelectorAll('a[data-sl-cta]');
+      for(var i=0;i<as.length;i++){
+        var a=as[i];
+        if(a.__slWired) continue; a.__slWired=true;
+        (function(el){
+          var p=(el.getAttribute('data-sl-cta')||'').split(':');
+          el.addEventListener('click',function(){ S.outbound(p[0],p[1],el.href||el.getAttribute('href')||''); },true);
+        })(a);
+      }
+    }catch(e){}
+  }
+  S.wire=wire;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
+  try{ w.gtag('js', new Date()); w.gtag('config', ID, {anonymize_ip:true, send_page_view:true}); }catch(e){}
+  try{
+    if(navigator.onLine!==false){
+      var sc=document.createElement('script'); sc.async=true;
+      sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID);
+      sc.onload=function(){ S.loaded=true; };
+      sc.onerror=function(){ S.blocked=true; };
+      document.head.appendChild(sc);
+    } else { S.blocked=true; }
+  }catch(e){ S.blocked=true; }
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -165,11 +241,11 @@ button{font:inherit;color:inherit;cursor:pointer}
         <li><span>🏮</span><div><b>승천</b> — 40층 완성 · S등급(40,000점)에 도전</div></li>
       </ul>
       <nav class="funnel" aria-label="스튜디오 림 더 보기">
-        <a href="https://ystg22-max.github.io/showreel.html" target="_blank" rel="noopener">🎬 쇼릴</a>
-        <a href="https://ystg22-max.github.io/roi.html" target="_blank" rel="noopener">🧲 무료 ROI 진단</a>
-        <a href="https://ystg22-max.github.io/saju/ko/" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
-        <a href="https://ystg22-max.github.io/hoegwi2000/" target="_blank" rel="noopener">🎮 회귀 2000</a>
-        <a href="https://ystg22-max.github.io/ssalmeok-tycoon/" target="_blank" rel="noopener">🏪 쌀먹 타이쿤</a>
+        <a href="https://ystg22-max.github.io/showreel.html?utm_source=webgame&utm_medium=cta&utm_content=lantern_start_showreel" data-sl-cta="start:showreel" target="_blank" rel="noopener">🎬 쇼릴</a>
+        <a href="https://ystg22-max.github.io/roi.html?utm_source=webgame&utm_medium=cta&utm_content=lantern_start_roi" data-sl-cta="start:roi" target="_blank" rel="noopener">🧲 무료 ROI 진단</a>
+        <a href="https://ystg22-max.github.io/saju/ko/?utm_source=webgame&utm_medium=cta&utm_content=lantern_start_saju" data-sl-cta="start:saju" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
+        <a href="https://ystg22-max.github.io/hoegwi2000/?utm_source=webgame&utm_medium=cta&utm_content=lantern_start_hoegwi" data-sl-cta="start:hoegwi" target="_blank" rel="noopener">🎮 회귀 2000</a>
+        <a href="https://ystg22-max.github.io/ssalmeok-tycoon/?utm_source=webgame&utm_medium=cta&utm_content=lantern_start_ssalmeok" data-sl-cta="start:ssalmeok" target="_blank" rel="noopener">🏪 쌀먹 타이쿤</a>
       </nav>
     </div>
   </section>
@@ -203,12 +279,17 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="funnel-card">
         <div class="funnel-title">🎬 스튜디오 림 더 보기</div>
         <nav class="funnel funnel-grid" aria-label="스튜디오 림 더 보기">
-          <a href="https://ystg22-max.github.io/showreel.html" target="_blank" rel="noopener">🎬 45초 쇼릴</a>
-          <a href="https://ystg22-max.github.io/roi.html" target="_blank" rel="noopener">🧲 무료 ROI 진단</a>
-          <a href="https://ystg22-max.github.io/saju/ko/" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
-          <a href="https://ystg22-max.github.io/hoegwi2000/" target="_blank" rel="noopener">🎮 회귀 2000</a>
-          <a href="https://ystg22-max.github.io/ssalmeok-tycoon/" target="_blank" rel="noopener">🏪 쌀먹 타이쿤</a>
+          <a href="https://ystg22-max.github.io/showreel.html?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_showreel" data-sl-cta="end:showreel" target="_blank" rel="noopener">🎬 45초 쇼릴</a>
+          <a href="https://ystg22-max.github.io/roi.html?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_roi" data-sl-cta="end:roi" target="_blank" rel="noopener">🧲 무료 ROI 진단</a>
+          <a href="https://ystg22-max.github.io/saju/ko/?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_saju" data-sl-cta="end:saju" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
+          <a href="https://ystg22-max.github.io/hoegwi2000/?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_hoegwi" data-sl-cta="end:hoegwi" target="_blank" rel="noopener">🎮 회귀 2000</a>
+          <a href="https://ystg22-max.github.io/ssalmeok-tycoon/?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_ssalmeok" data-sl-cta="end:ssalmeok" target="_blank" rel="noopener">🏪 쌀먹 타이쿤</a>
         </nav>
+        <div class="funnel-foot">
+          <a href="https://studiolimai.itch.io/?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_itch" data-sl-cta="end:itch" target="_blank" rel="noopener">🎮 itch 스토어</a>
+          <a href="https://payhip.com/studiolimai?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_payhip" data-sl-cta="end:payhip" target="_blank" rel="noopener">Payhip</a>
+          <a href="https://studiolim.booth.pm/?utm_source=webgame&utm_medium=cta&utm_content=lantern_end_booth" data-sl-cta="end:booth" target="_blank" rel="noopener">BOOTH</a>
+        </div>
       </div>
       <button id="btnHome" class="btn btn-text" type="button">처음으로</button>
     </div>
@@ -475,6 +556,7 @@ function startRun(mode, code){
   particles = []; texts = []; pieces = [];
   view.camY = 0; view.shake = 0; view.flash = 0;
   phase = 'play';
+  try { if (window.__SLGA) window.__SLGA.track('play_start', { mode: mode, seed: String(code || '').slice(0, 16) }); } catch(e) {}
   spawnMoving();
   showScreen('play');
   updateHud(true);
@@ -644,6 +726,7 @@ function finishRun(won){
   phase = 'result';
   const id = G.id;
   const score = G.score, grade = gradeOf(score), floors = G.floor;
+  try { if (window.__SLGA) window.__SLGA.track('ending', { won: !!won, grade: grade, score: score, floors: floors, perfects: G.perfects, best_streak: G.bestStreak, mode: G.mode }); } catch(e) {}
 
   // personal best
   const prevBest = readBest();
